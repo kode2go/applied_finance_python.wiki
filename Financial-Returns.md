@@ -41,3 +41,38 @@ In order to visualize the distribution of your daily returns, you're going to ne
 11. Let's practice!
 04:14 - 04:22
 Got everything? Great, now let's try some examples.
+
+# Practice
+
+Financial timeseries data
+In finance, it is common to be working with a CSV (comma-separated-values) "flat" file of a timeseries of many different assets with their prices, returns, or other data over time. Sometimes the data is stored in databases, but more often than not, even large banks still use spreadsheets.
+
+In this exercise, you have been given a timeseries of trading data for Microsoft stock as a .csv file stored at the url fpath_csv. When you finish the exercise, take note of the various types of data stored in each column.
+
+You will be using pandas to read in the CSV data as a DataFrame.
+
+```
+# Import pandas as pd
+import pandas as pd
+
+# Read in the csv file and parse dates
+StockPrices = pd.read_csv(fpath_csv, parse_dates=['Date'])
+
+# Ensure the prices are sorted by Date
+StockPrices = StockPrices.sort_values(by='Date')
+
+# Print only the first five rows of StockPrices
+print(StockPrices.head())
+```
+
+Output:
+
+```
+<script.py> output:
+            Date    Open    High     Low   Close    Volume  Adjusted
+    0 2000-01-03  88.777  89.722  84.712  58.281  53228400    38.528
+    1 2000-01-04  85.893  88.588  84.901  56.312  54119000    37.226
+    2 2000-01-05  84.050  88.021  82.726  56.906  64059600    37.619
+    3 2000-01-06  84.853  86.130  81.970  55.000  54976600    36.359
+    4 2000-01-07  82.159  84.901  81.166  55.719  62013600    36.834
+```
